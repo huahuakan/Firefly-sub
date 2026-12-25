@@ -2341,7 +2341,7 @@ port = 25500
 serve_file_root = "./sub-web"
 
 [advanced]
-log_level = "verbose"
+log_level = "info"
 print_debug_info = true
 max_pending_connections = 10240
 max_concurrent_threads = 128

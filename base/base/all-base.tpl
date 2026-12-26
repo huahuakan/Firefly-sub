@@ -55,28 +55,32 @@ ipv6: true
 tun:
   enable: true
   stack: mixed # system/gvisor/mixed
-  device: mihomo
+  auto-route: true
+  auto-redirect: true
+  auto-detect-interface: true
   dns-hijack:
     - any:53
     - tcp://any:53
-  auto-detect-interface: true
-  auto-route: true
+  device: mihomo
   mtu: 9000
   strict-route: true
   gso: true
   gso-max-size: 65536
-  auto-redirect: true
   udp-timeout: 300
+  endpoint-independent-nat: false
   route-address: # 启用 auto-route 时使用自定义路由而不是默认路由
     - 0.0.0.0/1
     - 128.0.0.0/1
     - "::/1"
     - "8000::/1"
-  endpoint-independent-nat: false
+  exclude-package:
+  - com.milink.service
+  - com.xiaomi.mi_connect_service
+  - com.xiaomi.mis
 #interface-name: WLAN
 dns:
-  cache-algorithm: arc
   enable: true
+  cache-algorithm: arc
   prefer-h3: true
   listen: 0.0.0.0:5053
   ipv6: true
@@ -90,12 +94,16 @@ dns:
   listen: 0.0.0.0:1053
   ipv6: true
 {% endif %}
+  use-system-hosts: false
+  proxy-server-nameserver:
+    - system
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
     - 1.1.1.1
   enhanced-mode: fake-ip # or redir-host (not recommended)
   fake-ip-range: 22.0.0.0/8
+  fake-ip-filter-mode: blacklist
   fake-ip-filter:
     # === LAN ===
     - '*.example'
@@ -150,7 +158,6 @@ dns:
     # === MiJia ===
     - 'Mijia Cloud'
     - '+.mijia.tech'
-  fake-ip-filter-mode: blacklist
   nameserver:
     - 223.5.5.5
     - 119.29.29.29
@@ -202,20 +209,19 @@ dns:
       - 127.0.0.0/8
       - 240.0.0.0/4
       - 255.255.255.255/32
-  use-system-hosts: false
-sniffer:
-  enable: true
-  force-dns-mapping: true
-  parse-pure-ip: true
-  override-destination: true
-  sniff:
-    QUIC:
-      ports: [443, 8443]
-    TLS:
-      ports: [443, 8443]
-    HTTP:
-      ports: [80, 8080-8880]
-      override-destination: true
+#sniffer:
+#  enable: true
+#  force-dns-mapping: true
+#  parse-pure-ip: true
+#  override-destination: true
+#  sniff:
+#    HTTP:
+#      ports: [80, 8080-8880]
+#      override-destination: true
+#    TLS:
+#      ports: [443, 8443]
+#    QUIC:
+#      ports: [443, 8443]
 #  force-domain:
 #    - +.v2ex.com
   skip-domain:
@@ -223,7 +229,6 @@ sniffer:
     - +.mijia.tech
 find-process-mode: strict
 tcp-concurrent: true
-global-client-fingerprint: chrome
 keep-alive-interval: 30
 unified-delay: true
 # Clash for Android
@@ -258,8 +263,8 @@ external-controller-access = 6170@0.0.0.0:6155
 tls-provider = openssl
 # skip-proxy = 127.0.0.0/8, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, localhost, *.local
 force-http-engine-hosts = 122.14.246.33, 175.102.178.52, mobile-api2011.elong.com
-internet-test-url = https://www.google-analytics.com/generate_204
-proxy-test-url = https://www.google-analytics.com/generate_204
+internet-test-url = https://connectivitycheck.gstatic.com/generate_204
+proxy-test-url = https://connectivitycheck.gstatic.com/generate_204
 test-timeout = 5
 hide-vpn-icon = true
 read-etc-hosts = true
@@ -275,6 +280,8 @@ keyword-filter=(null)
 [Proxy]
 
 [Proxy Group]
+# Policy group icon is written as an "icon-url" parameter (Surge Mac 6.5.0+), e.g.:
+# Group = select, DIRECT, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Proxy.png
 
 [Rule]
 
@@ -309,7 +316,7 @@ bypass-tun = 22.0.0.0/8
 dns-server = system, 119.29.29.29, 223.5.5.5, 1.1.1.1, 1.0.0.1, 8.8.8.8, 8.8.4.4, 9.9.9.9:9953
 doh-server = https://dns.alidns.com/dns-query, https://dns.ipv6dns.com/dns-query, https://doh.pub/dns-query, https://rubyfish.cn/dns-query, https://all.dns.mullvad.net/dns-query, https://unfiltered.adguard-dns.com/dns-query, https://cloudflare-dns.com/dns-query, https://dns.google/dns-query, https://doh.dns.sb/dns-query, https://dns.twnic.tw/dns-query, https://doh.opendns.com/dns-query, https://dns.quad9.net/dns-query
 host = 127.0.0.1
-proxy-test-url = https://www.google-analytics.com/generate_204
+proxy-test-url = https://connectivitycheck.gstatic.com/generate_204
 # skip-proxy = 127.0.0.0/8, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, localhost, *.local
 test-timeout = 2
 interface-mode = auto
@@ -328,6 +335,8 @@ ssid-trigger = "Ccccccc":DIRECT,"cellular":RULE,"default":RULE
 [Remote Filter]
 
 [Proxy Group]
+# Policy group icon is written as an "img-url" parameter in Loon, e.g.:
+# Group = select, DIRECT, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Proxy.png
 
 [Rule]
 
@@ -408,8 +417,8 @@ STATE,AUTO
 dns_exclusion_list = *.cmbchina.com, *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, *.pingan.com.cn, id6.me
 excluded_routes=10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 192.0.2.0/24, 192.168.0.0/16, 198.51.100.0/24, 224.0.0.0/4
 geo_location_checker=http://ip-api.com/json/?lang=zh-CN, https://github.com/KOP-XIAO/QuantumultX/raw/master/Scripts/IP_API.js
-network_check_url=https://www.google-analytics.com/generate_204
-server_check_url=https://www.google-analytics.com/generate_204
+network_check_url=https://connectivitycheck.gstatic.com/generate_204
+server_check_url=https://connectivitycheck.gstatic.com/generate_204
 
 [dns]
 server=119.29.29.29
@@ -497,8 +506,8 @@ external-controller-access = surfboard@0.0.0.0:6170
 # skip-proxy = 127.0.0.0/8, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, localhost, *.local
 udp-policy-not-supported-behaviour = REJECT
 hide-crashlytics-request = false
-internet-test-url = https://www.google-analytics.com/generate_204
-proxy-test-url = https://www.google-analytics.com/generate_204
+internet-test-url = https://connectivitycheck.gstatic.com/generate_204
+proxy-test-url = https://connectivitycheck.gstatic.com/generate_204
 test-timeout = 5
 
 [Host]
@@ -548,16 +557,14 @@ test-timeout = 5
       {
         "type": "tls",
         "tag": "local",
-        "server": "tls://223.5.5.5",
-        "server_port": 853,
-        "detour": "DIRECT"
+        "server": "223.5.5.5",
+        "server_port": 853
       },
       {
         "type": "tls",
         "tag": "proxy",
-        "server": "tls://1.1.1.1",
-        "server_port": 853,
-        "detour": "proxy"
+        "server": "1.1.1.1",
+        "server_port": 853
       }
     ],
     "rules": [
@@ -566,30 +573,41 @@ test-timeout = 5
         "server": "fakeip"
       },
       {
-        "rule_set": "geoip-cn",
         "clash_mode": "rule",
+        "action": "evaluate",
+        "server": "local"
+      },
+      {
+        "clash_mode": "rule",
+        "match_response": true,
+        "rule_set": "geoip-cn",
         "action": "route",
         "server": "local"
       },
       {
+        "clash_mode": "rule",
+        "match_response": true,
         "rule_set": "geoip-cn",
         "invert": true,
-        "clash_mode": "rule",
         "action": "route",
         "server": "proxy"
       }
     ],
-    "final": "",
+    "final": "local",
     "strategy": "prefer_ipv4"
   },
   "ntp": {
     "enabled": true,
     "server": "time.apple.com",
     "server_port": 123,
-    "interval": "30m",
-    "detour": "local"
+    "interval": "30m"
   },
   "certificate": {},
+  "http_clients": [
+    {
+      "tag": "direct"
+    }
+  ],
   "endpoints": [],
   "inbounds": [
     {
@@ -606,33 +624,29 @@ test-timeout = 5
       "auto_redirect_output_mark": "0x2024",
       "strict_route": true,
       "route_address": ["0.0.0.0/1", "128.0.0.0/1", "::/1", "8000::/1"],
-      "endpoint_independent_nat": false,
       "udp_timeout": "5m",
-      "stack": "system",
       "platform": {
         "http_proxy": {
           "enabled": false,
           "server": "127.0.0.1",
           "server_port": 18888
         }
-      },
-      "listen": "::",
-      "listen_port": 18888,
-      "tcp_fast_open": true,
-      "tcp_multi_path": false,
-      "udp_fragment": false
+      }
     }
   ],
   "outbounds": [],
   "route": {
+    "auto_detect_interface": true,
     "rules": [
       {
         "ip_is_private": true,
-        "outbound": "direct"
+        "action": "route",
+        "outbound": "DIRECT"
       },
       {
         "rule_set": "geoip-cn",
-        "outbound": "direct"
+        "action": "route",
+        "outbound": "DIRECT"
       }
     ],
     "rule_set": [
@@ -641,24 +655,22 @@ test-timeout = 5
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-        "download_detour": "proxy"
+        "http_client": "direct"
       }
-    ]
+    ],
+    "default_domain_resolver": "local"
   },
   "experimental": {
     "cache_file": {
       "enabled": true,
       "path": "cache.db",
       "cache_id": "",
-      "store_fakeip": true,
-      "store_rdrc": true,
-      "rdrc_timeout": ""
+      "store_fakeip": true
     },
     "clash_api": {
       "external_controller": "127.0.0.1:19090",
       "external_ui": "",
       "external_ui_download_url": "",
-      "external_ui_download_detour": "proxy",
       "secret": "",
       "default_mode": "rule",
       "access_control_allow_origin": [],

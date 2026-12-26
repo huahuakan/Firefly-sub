@@ -3,9 +3,6 @@ const api = "https://sub.koyeb.app";
 // 设置被屏蔽的订阅链接黑名单
 const blacklist = {
   url: [
-    /(ss|free|proxy)\./,
-    /\.(ml|ga|gq)/,
-    /(ssr?|clash|v2ray|proxy)pool/,
     "stgod",
     "lonxin",
     "linbaoz",

@@ -6,7 +6,7 @@
 
 将配置文件等放在 [base/](https://github.com/LM-Firefly/Firefly-sub/tree/koyeb/base)文件夹内
 
-koyeb.app 如若网络不畅，可以自行架设 [cloudflare worker](https://workers.cloudflare.com) 作为中转代理，同时限制他人对接口的滥用：
+[koyeb.com](https://koyeb.com) 如若网络不畅，可以自行架设 [cloudflare worker](https://workers.cloudflare.com) 作为中转代理，同时限制他人对接口的滥用：
 
 1. 复制 [cloudflare-worker.js](https://github.com/LM-Firefly/Firefly-sub/blob/koyeb/cloudflare-worker.js) 中的内容到 cloudflare worker 编辑页面中，并且修改 1-27 行（有注释）
 2. 修改第 2 行的网址为你的 koyeb 后端地址（不带末尾的/斜杠）
@@ -15,6 +15,6 @@ koyeb.app 如若网络不畅，可以自行架设 [cloudflare worker](https://wo
 
 ## 提供一个 demo, [sub.koyeb.app](https://sub.koyeb.app)
 
-## 2025/09/11
+## 2026/12/12
 
-- Dockerfile updated to Sub+SimpleWeb.25.0911.1234-4bc13ad
+- Dockerfile updated to Sub+SimpleWeb.26.1212.0837-0c01a84
